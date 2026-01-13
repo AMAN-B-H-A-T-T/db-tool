@@ -1,0 +1,176 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Remove vertical nesting guide lines */
+.jse-tree .jse-contents .jse-row::before,
+.jse-tree .jse-contents .jse-row::after,
+.jse-tree .jse-contents .jse-indent,
+.jse-tree .jse-contents .jse-children,
+.jse-tree .jse-contents .jse-children::before,
+.jse-tree .jse-contents .jse-children::after {
+  border: none !important;
+  background: none !important;
+}
+
+/* 🔥 Kill all tree indentation / guide rails completely */
+.jse-tree .jse-indent,
+.jse-tree .jse-children,
+.jse-tree .jse-children::before,
+.jse-tree .jse-row::before {
+  background-image: none !important;
+  background: none !important;
+  border: none !important;
+}
+
+/* Also remove ghost lines used by nested rows */
+.jse-tree .jse-row::after {
+  display: none !important;
+}
+
+/* Nuclear option – remove SVG guide rails (latest builds) */
+.jse-tree [style*="background"] {
+  background: none !important;
+  background-image: none !important;
+  mask-image: none !important;
+  -webkit-mask-image: none !important;
+}
+
+/* Also kill inline SVG rails */
+.jse-tree svg {
+  display: none !important;
+}
+
+/* ========== CodeMirror Text Mode Indent Lines ========== */
+/* Hide indent guide lines only - not text */
+.cm-editor .cm-indent-guide,
+.cm-editor .cm-indent-guide-active {
+  border-left-color: transparent !important;
+  border-color: transparent !important;
+}
+
+/* Target vanilla-jsoneditor's CodeMirror wrapper */
+.jse-text-mode .cm-indent-guide,
+.jse-text-mode .cm-indent-guide-active {
+  border: none !important;
+  border-left: none !important;
+}
+
+/* Target inline border-left style on indent elements only */
+.cm-indent-guide[style*="border-left"] {
+  border-left: none !important;
+}
+@layer base {
+  :root {
+    --background: 0 0% 0%;
+    --foreground: 0 0% 98%;
+
+    --card: 0 0% 3%;
+    --card-foreground: 0 0% 98%;
+
+    --popover: 0 0% 3%;
+    --popover-foreground: 0 0% 98%;
+
+    --primary: 221.2 83.2% 53.3%;
+    --primary-foreground: 210 40% 98%;
+
+    --secondary: 240 3.7% 15.9%;
+    --secondary-foreground: 0 0% 98%;
+
+    --muted: 240 3.7% 10%;
+    --muted-foreground: 240 5% 64.9%;
+
+    --accent: 240 3.7% 15.9%;
+    --accent-foreground: 0 0% 98%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 240 3.7% 15.9%;
+    --input: 240 3.7% 15.9%;
+    --ring: 240 4.9% 83.9%;
+
+    --radius: 0.75rem;
+  }
+}
+
+@layer utilities {
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 4px;
+    height: 4px;
+  }
+  .scrollbar-thumb-white\/10::-webkit-scrollbar-thumb {
+    background-color: rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html,
+  body,
+  #root {
+    @apply h-screen w-screen overflow-hidden;
+    margin: 0;
+    padding: 0;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    /* Dot grid background */
+    background-image: radial-gradient(hsl(var(--muted)) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+}
+
+.app-container {
+  @apply w-full h-full flex flex-col overflow-hidden;
+}
+
+.loading-container {
+  @apply flex flex-col justify-center items-center h-full w-full bg-background text-foreground;
+  background-image: radial-gradient(hsl(var(--muted)) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* Custom scrollbar styling */
+.scrollbar-thin::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+}
+
+.scrollbar-thin:hover::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+/* Firefox scrollbar */
+.scrollbar-thin {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.1) transparent;
+}
+
+.scrollbar-thin:hover {
+  scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
+}

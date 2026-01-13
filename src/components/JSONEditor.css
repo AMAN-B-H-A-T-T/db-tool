@@ -1,0 +1,347 @@
+.jse-react {
+  width: 100%;
+  height: 100%;
+}
+
+/* Custom overrides for vanilla-jsoneditor */
+.jse-theme-dark {
+  --jse-background-color: transparent !important;
+  --jse-panel-background: transparent !important;
+  --jse-font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+    "Liberation Mono", "Courier New", monospace !important;
+  --jse-font-size: 10px !important;
+  --jse-border: none !important;
+  --jse-text-color: rgba(191, 219, 254, 0.7) !important;
+  --jse-key-color: #60a5fa !important;
+  --jse-value-color: #93c5fd !important;
+  --jse-string-color: #dbeafe !important;
+  --jse-null-color: #94a3b8 !important;
+  --jse-delimiter-color: #ffffff !important;
+  --jse-bracket-color: #ffffff !important;
+  --jse-line-color: transparent !important;
+  height: 100%;
+}
+
+.jse-react .jse-main {
+  border: none !important;
+  background: transparent !important;
+}
+
+.jse-react .jse-contents {
+  background: transparent !important;
+  border: none !important;
+}
+
+.jse-react .jse-menu {
+  background: rgba(0, 0, 0, 0.2) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05) !important;
+  padding: 4px !important;
+  min-height: 32px !important;
+}
+
+.jse-react .jse-status-bar {
+  background: rgba(0, 0, 0, 0.2) !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.05) !important;
+  font-size: 10px !important;
+  color: rgba(255, 255, 255, 0.3) !important;
+}
+
+.jse-react .jse-powered-by {
+  display: none !important;
+}
+
+/* Indentation and Lines - Nuclear Option */
+.jse-indent-guide {
+  border-left: 1px solid rgba(255, 255, 255, 0.05) !important;
+}
+
+/* If you want to hide them completely, use this instead */
+.jse-theme-dark .jse-indent-guide,
+.jse-theme-dark .jse-line,
+.jse-theme-dark .jse-contents div {
+  border-left: none !important;
+}
+
+.jse-contents {
+  border: none !important;
+}
+
+.jse-footer {
+  background: rgba(255, 255, 255, 0.05) !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.05) !important;
+  font-size: 10px !important;
+}
+
+/* Remove vertical nesting guide lines */
+.jse-tree .jse-contents .jse-row::before,
+.jse-tree .jse-contents .jse-row::after,
+.jse-tree .jse-contents .jse-indent,
+.jse-tree .jse-contents .jse-children,
+.jse-tree .jse-contents .jse-children::before,
+.jse-tree .jse-contents .jse-children::after {
+  border: none !important;
+  background: none !important;
+}
+
+/* 🔥 Kill all tree indentation / guide rails completely */
+.jse-tree .jse-indent,
+.jse-tree .jse-children,
+.jse-tree .jse-children::before,
+.jse-tree .jse-row::before {
+  background-image: none !important;
+  background: none !important;
+  border: none !important;
+}
+
+/* Also remove ghost lines used by nested rows */
+.jse-tree .jse-row::after {
+  display: none !important;
+}
+
+/* Global indent guide removal - specific to guide elements only */
+.jse-react .cm-indent-guide,
+.jse-react .cm-indent-guide-active {
+  border-left-color: transparent !important;
+  border-color: transparent !important;
+}
+
+/* Specific Tree Mode rail removal */
+.jse-tree .jse-indent,
+.jse-tree .jse-children,
+.jse-tree .jse-row::before,
+.jse-tree .jse-row::after {
+  background: none !important;
+  border: none !important;
+}
+
+/* Specific Tree Mode rail removal */
+.jse-tree .jse-indent,
+.jse-tree .jse-children,
+.jse-tree .jse-row::before,
+.jse-tree .jse-row::after {
+  background: none !important;
+  border: none !important;
+  width: 1em !important; /* Keep the spacing, lose the line */
+}
+
+/* Nuclear option – remove SVG guide rails (latest builds) */
+.jse-tree [style*="background"] {
+  background: none !important;
+  background-image: none !important;
+  mask-image: none !important;
+  -webkit-mask-image: none !important;
+}
+
+/* Also kill inline SVG rails */
+.jse-tree svg {
+  display: none !important;
+}
+
+/* CodeMirror token colors for text mode */
+.jse-react .cm-content {
+  color: #bfdbfe !important;
+  font-size: 10px !important;
+}
+
+.jse-react .cm-property,
+.jse-react .cm-string {
+  color: #60a5fa !important;
+}
+
+.jse-react .cm-number {
+  color: #f87171 !important;
+}
+
+.jse-react .cm-boolean {
+  color: #fbbf24 !important;
+}
+
+.jse-react .cm-punctuation,
+.jse-react .cm-bracket,
+.jse-react .cm-delimiter {
+  color: #ffffff !important;
+  font-weight: bold !important;
+}
+
+.jse-react .cm-gutters {
+  background: rgba(255, 255, 255, 0.05) !important;
+  border-right: 1px solid rgba(255, 255, 255, 0.05) !important;
+  color: rgba(255, 255, 255, 0.1) !important;
+}
+
+.jse-react .cm-activeLineGutter {
+  background: rgba(255, 255, 255, 0.1) !important;
+}
+
+.jse-react .cm-activeLine {
+  background: rgba(255, 255, 255, 0.02) !important;
+}
+
+/* Cursor/Caret styling - make it visible on dark background */
+.jse-react .cm-cursor,
+.jse-react .cm-cursor-primary,
+.jse-react .cm-cursorLayer .cm-cursor {
+  border-left-color: #60a5fa !important;
+  border-left-width: 2px !important;
+  border-left-style: solid !important;
+}
+
+/* Make the caret visible */
+.jse-react .cm-content {
+  caret-color: #60a5fa !important;
+}
+
+.jse-react .cm-editor {
+  caret-color: #60a5fa !important;
+}
+
+/* Text input caret */
+.jse-react input,
+.jse-react textarea {
+  caret-color: #60a5fa !important;
+}
+
+.jse-react .cm-selectionBackground,
+.jse-react .cm-content ::selection {
+  background: rgba(96, 165, 250, 0.3) !important;
+}
+
+.jse-react .cm-focused .cm-selectionBackground {
+  background: rgba(96, 165, 250, 0.4) !important;
+}
+
+.jse-react .cm-matchingBracket {
+  background: rgba(96, 165, 250, 0.3) !important;
+  outline: 1px solid rgba(96, 165, 250, 0.5) !important;
+}
+
+/* Hide indentation lines in Text Mode (CodeMirror) */
+.jse-react .cm-indent-guide {
+  display: none !important;
+}
+
+.jse-react .cm-indent-guide-active {
+  display: none !important;
+}
+
+/* Target CodeMirror indent markers with ::before pseudo-elements */
+.jse-react .cm-line::before,
+.jse-react .cm-activeLine::before,
+.jse-react .cm-content .cm-line span[class*="ͼ"]::before {
+  display: none !important;
+  content: none !important;
+  border: none !important;
+  background: none !important;
+}
+
+/* Hide any span used for indent guides */
+.jse-react .cm-line > span:first-child:empty,
+.jse-react .cm-indentGuide {
+  display: none !important;
+  width: 0 !important;
+}
+
+/* Force transparent on any inline styles */
+.jse-react [style*="border-left"],
+.jse-react .cm-content [style*="border-left"] {
+  border-left: none !important;
+}
+
+/* Scrollbar styling */
+.jse-react ::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+.jse-react ::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.jse-react ::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+}
+
+.jse-react ::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* ========== Search/Find Panel (Ctrl+F) ========== */
+.jse-react .cm-search,
+.jse-react .cm-panel,
+.jse-react .cm-panel.cm-search {
+  background: rgba(10, 10, 11, 0.95) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+  color: rgba(255, 255, 255, 0.9) !important;
+  padding: 8px 12px !important;
+}
+
+.jse-react .cm-panel input,
+.jse-react .cm-panel.cm-search input {
+  background: rgba(255, 255, 255, 0.05) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  border-radius: 4px !important;
+  color: rgba(255, 255, 255, 0.9) !important;
+  padding: 4px 8px !important;
+  font-size: 11px !important;
+}
+
+.jse-react .cm-panel input:focus,
+.jse-react .cm-panel.cm-search input:focus {
+  border-color: #3b82f6 !important;
+  outline: none !important;
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2) !important;
+}
+
+.jse-react .cm-panel button,
+.jse-react .cm-panel.cm-search button {
+  background: rgba(255, 255, 255, 0.1) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  border-radius: 4px !important;
+  color: rgba(255, 255, 255, 0.8) !important;
+  padding: 4px 8px !important;
+  font-size: 10px !important;
+  cursor: pointer !important;
+  transition: all 0.2s !important;
+}
+
+.jse-react .cm-panel button:hover,
+.jse-react .cm-panel.cm-search button:hover {
+  background: rgba(255, 255, 255, 0.15) !important;
+  color: #ffffff !important;
+}
+
+.jse-react .cm-panel label,
+.jse-react .cm-panel.cm-search label {
+  color: rgba(255, 255, 255, 0.7) !important;
+  font-size: 10px !important;
+}
+
+.jse-react .cm-panel .cm-textfield,
+.jse-react .cm-panel.cm-search .cm-textfield {
+  background: rgba(255, 255, 255, 0.05) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  color: rgba(255, 255, 255, 0.9) !important;
+}
+
+/* Close button styling */
+.jse-react .cm-panel button[name="close"],
+.jse-react .cm-panel.cm-search button[name="close"] {
+  background: transparent !important;
+  border: none !important;
+  color: rgba(255, 255, 255, 0.5) !important;
+}
+
+.jse-react .cm-panel button[name="close"]:hover {
+  color: #ffffff !important;
+}
+
+/* Search match highlight */
+.jse-react .cm-searchMatch {
+  background: rgba(59, 130, 246, 0.3) !important;
+  border-radius: 2px !important;
+}
+
+.jse-react .cm-searchMatch-selected {
+  background: rgba(59, 130, 246, 0.6) !important;
+}
