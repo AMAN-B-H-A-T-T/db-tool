@@ -269,7 +269,12 @@ export const ERDiagram: React.FC = () => {
       >
         <Layer>
           {edges.map((edge) => (
-            <RelationshipEdge key={edge.id} edge={edge} />
+            <RelationshipEdge
+              key={edge.id}
+              edge={edge}
+              nodes={nodes}
+              allEdges={edges}
+            />
           ))}
 
           {nodes.map((node) => (

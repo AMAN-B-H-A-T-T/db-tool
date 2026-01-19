@@ -178,7 +178,7 @@ export const SchemaTreeView: React.FC<SchemaTreeViewProps> = ({
     tableIndex: number,
     fieldIndex: number,
     property: keyof Field,
-    value: string | boolean
+    value: string | boolean,
   ) => {
     const newSchema = { ...schema };
     (newSchema.tables[tableIndex].fields[fieldIndex] as any)[property] = value;
@@ -227,7 +227,7 @@ export const SchemaTreeView: React.FC<SchemaTreeViewProps> = ({
     newSchema.tables[addingField.tableIndex].fields.splice(
       addingField.afterFieldIndex + 1,
       0,
-      newField
+      newField,
     );
     onSchemaChange(newSchema);
     cancelAddingField();
@@ -255,7 +255,7 @@ export const SchemaTreeView: React.FC<SchemaTreeViewProps> = ({
   const handleDragOver = (
     e: React.DragEvent,
     tableIndex: number,
-    fieldIndex: number
+    fieldIndex: number,
   ) => {
     e.preventDefault();
     if (draggedField && draggedField.tableIndex === tableIndex) {
@@ -343,7 +343,7 @@ export const SchemaTreeView: React.FC<SchemaTreeViewProps> = ({
                   "font-semibold truncate",
                   editingTable === tableIndex
                     ? "text-amber-400"
-                    : "text-primary"
+                    : "text-primary",
                 )}
               >
                 {table.name}
@@ -357,7 +357,7 @@ export const SchemaTreeView: React.FC<SchemaTreeViewProps> = ({
             <div
               className={cn(
                 "flex items-center gap-0.5 transition-opacity",
-                hoveredTable === tableIndex ? "opacity-100" : "opacity-0"
+                hoveredTable === tableIndex ? "opacity-100" : "opacity-0",
               )}
             >
               {/* Edit Button */}
@@ -370,7 +370,7 @@ export const SchemaTreeView: React.FC<SchemaTreeViewProps> = ({
                   "p-1 rounded transition-colors",
                   editingTable === tableIndex
                     ? "bg-amber-500/20 text-amber-400"
-                    : "hover:bg-white/10 text-muted-foreground hover:text-white"
+                    : "hover:bg-white/10 text-muted-foreground hover:text-white",
                 )}
                 title="Edit table"
               >
@@ -382,14 +382,14 @@ export const SchemaTreeView: React.FC<SchemaTreeViewProps> = ({
                 onClick={(e) => {
                   e.stopPropagation();
                   setAddingRelation(
-                    addingRelation === tableIndex ? null : tableIndex
+                    addingRelation === tableIndex ? null : tableIndex,
                   );
                 }}
                 className={cn(
                   "p-1 rounded transition-colors",
                   addingRelation === tableIndex
                     ? "bg-blue-500/20 text-blue-400"
-                    : "hover:bg-white/10 text-muted-foreground hover:text-blue-400"
+                    : "hover:bg-white/10 text-muted-foreground hover:text-blue-400",
                 )}
                 title="Add relationship"
               >
@@ -481,7 +481,7 @@ export const SchemaTreeView: React.FC<SchemaTreeViewProps> = ({
                       "opacity-50",
                     dragOverField?.tableIndex === tableIndex &&
                       dragOverField?.fieldIndex === fieldIndex &&
-                      "border-t-2 border-primary"
+                      "border-t-2 border-primary",
                   )}
                   draggable
                   onDragStart={() => handleDragStart(tableIndex, fieldIndex)}
@@ -502,7 +502,7 @@ export const SchemaTreeView: React.FC<SchemaTreeViewProps> = ({
                         "cursor-grab active:cursor-grabbing flex-shrink-0 transition-opacity",
                         hoveredField === `${tableIndex}-${fieldIndex}`
                           ? "opacity-50"
-                          : "opacity-0"
+                          : "opacity-0",
                       )}
                     >
                       <GripVertical className="w-3 h-3 text-muted-foreground" />
@@ -518,7 +518,7 @@ export const SchemaTreeView: React.FC<SchemaTreeViewProps> = ({
                             tableIndex,
                             fieldIndex,
                             "name",
-                            e.target.value
+                            e.target.value,
                           )
                         }
                         className="flex-1 min-w-0 bg-transparent border border-white/10 rounded px-1 py-0.5 text-[10px] text-white focus:outline-none focus:border-primary/50"
@@ -540,12 +540,12 @@ export const SchemaTreeView: React.FC<SchemaTreeViewProps> = ({
                             tableIndex,
                             fieldIndex,
                             "type",
-                            e.target.value
+                            e.target.value,
                           )
                         }
                         className={cn(
                           "w-[70px] flex-shrink-0 bg-transparent border border-white/10 rounded px-1 py-0.5 text-[10px] focus:outline-none focus:border-primary/50",
-                          getTypeColor(field.type)
+                          getTypeColor(field.type),
                         )}
                         onClick={(e) => e.stopPropagation()}
                       />
@@ -553,7 +553,7 @@ export const SchemaTreeView: React.FC<SchemaTreeViewProps> = ({
                       <span
                         className={cn(
                           "w-[70px] flex-shrink-0 truncate text-right",
-                          getTypeColor(field.type)
+                          getTypeColor(field.type),
                         )}
                       >
                         {field.type}
@@ -570,14 +570,14 @@ export const SchemaTreeView: React.FC<SchemaTreeViewProps> = ({
                               tableIndex,
                               fieldIndex,
                               "isNullable",
-                              !field.isNullable
+                              !field.isNullable,
                             );
                           }}
                           className={cn(
                             "px-1 py-0.5 rounded text-[8px] uppercase font-bold transition-colors",
                             field.isNullable
                               ? "bg-gray-500/20 text-gray-400"
-                              : "bg-white/5 text-white/20 hover:bg-gray-500/10"
+                              : "bg-white/5 text-white/20 hover:bg-gray-500/10",
                           )}
                         >
                           N
@@ -601,14 +601,14 @@ export const SchemaTreeView: React.FC<SchemaTreeViewProps> = ({
                               tableIndex,
                               fieldIndex,
                               "isUnique",
-                              !field.isUnique
+                              !field.isUnique,
                             );
                           }}
                           className={cn(
                             "px-1 py-0.5 rounded text-[8px] uppercase font-bold transition-colors",
                             field.isUnique
                               ? "bg-purple-500/20 text-purple-400"
-                              : "bg-white/5 text-white/20 hover:bg-purple-500/10"
+                              : "bg-white/5 text-white/20 hover:bg-purple-500/10",
                           )}
                         >
                           U
@@ -632,14 +632,14 @@ export const SchemaTreeView: React.FC<SchemaTreeViewProps> = ({
                               tableIndex,
                               fieldIndex,
                               "isPrimaryKey",
-                              !field.isPrimaryKey
+                              !field.isPrimaryKey,
                             );
                           }}
                           className={cn(
                             "p-1 rounded text-[8px] transition-colors",
                             field.isPrimaryKey
                               ? "bg-amber-500/20 text-amber-400"
-                              : "bg-white/5 text-white/20 hover:bg-amber-500/10"
+                              : "bg-white/5 text-white/20 hover:bg-amber-500/10",
                           )}
                         >
                           <Key className="w-3 h-3" />
@@ -671,7 +671,7 @@ export const SchemaTreeView: React.FC<SchemaTreeViewProps> = ({
                         hoveredField === `${tableIndex}-${fieldIndex}` ||
                           editingTable === tableIndex
                           ? "opacity-100 bg-red-500/10 hover:bg-red-500/20 text-red-400"
-                          : "opacity-0 w-0 p-0"
+                          : "opacity-0 w-0 p-0",
                       )}
                     >
                       <Trash2 className="w-3 h-3" />
@@ -688,7 +688,7 @@ export const SchemaTreeView: React.FC<SchemaTreeViewProps> = ({
                           addingField?.afterFieldIndex === fieldIndex
                         )
                         ? "opacity-100"
-                        : "opacity-0 h-0 overflow-hidden"
+                        : "opacity-0 h-0 overflow-hidden",
                     )}
                   >
                     {/* Left Line */}
@@ -756,7 +756,7 @@ export const SchemaTreeView: React.FC<SchemaTreeViewProps> = ({
                       dragOverField?.tableIndex === tableIndex &&
                         dragOverField?.fieldIndex === table.fields.length
                         ? "border-t-2 border-primary bg-primary/5"
-                        : "border-t border-transparent"
+                        : "border-t border-transparent",
                     )}
                     onDragOver={(e) => {
                       e.preventDefault();
@@ -779,7 +779,7 @@ export const SchemaTreeView: React.FC<SchemaTreeViewProps> = ({
                       const fields = [...newSchema.tables[tableIndex].fields];
                       const [draggedItem] = fields.splice(
                         draggedField.fieldIndex,
-                        1
+                        1,
                       );
                       fields.push(draggedItem);
                       newSchema.tables[tableIndex].fields = fields;
