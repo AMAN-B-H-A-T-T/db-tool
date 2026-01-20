@@ -61,6 +61,9 @@ export const SchemaTreeView: React.FC<SchemaTreeViewProps> = ({
   const [hoveredField, setHoveredField] = useState<string | null>(null);
   const [hoveredTable, setHoveredTable] = useState<number | null>(null);
   const [editingTable, setEditingTable] = useState<number | null>(null);
+  const [originalTableData, setOriginalTableData] = useState<Table | null>(
+    null,
+  );
   const [addingRelation, setAddingRelation] = useState<number | null>(null);
   const [addingField, setAddingField] = useState<AddingFieldState | null>(null);
   const [newFieldName, setNewFieldName] = useState("");
@@ -160,17 +163,34 @@ export const SchemaTreeView: React.FC<SchemaTreeViewProps> = ({
     onSchemaChange(newSchema);
   };
 
-  // Toggle edit mode for a table
-  const toggleEditTable = (tableIndex: number) => {
-    if (editingTable === tableIndex) {
-      setEditingTable(null);
-    } else {
-      setEditingTable(tableIndex);
-      // Expand the table when editing
-      const newExpanded = new Set(expandedTables);
-      newExpanded.add(schema.tables[tableIndex].name);
-      setExpandedTables(newExpanded);
+  // Start edit mode for a table
+  const startEditTable = (tableIndex: number) => {
+    // Close any open relation dropdown
+    setAddingRelation(null);
+    // Store original table data for potential cancel
+    setOriginalTableData(JSON.parse(JSON.stringify(schema.tables[tableIndex])));
+    setEditingTable(tableIndex);
+    // Expand the table when editing
+    const newExpanded = new Set(expandedTables);
+    newExpanded.add(schema.tables[tableIndex].name);
+    setExpandedTables(newExpanded);
+  };
+
+  // Confirm edit and close edit mode
+  const confirmEditTable = () => {
+    setEditingTable(null);
+    setOriginalTableData(null);
+  };
+
+  // Cancel edit and revert to original state
+  const cancelEditTable = () => {
+    if (editingTable !== null && originalTableData) {
+      const newSchema = { ...schema };
+      newSchema.tables[editingTable] = originalTableData;
+      onSchemaChange(newSchema);
     }
+    setEditingTable(null);
+    setOriginalTableData(null);
   };
 
   // Update field property
@@ -353,60 +373,89 @@ export const SchemaTreeView: React.FC<SchemaTreeViewProps> = ({
               </span>
             </div>
 
-            {/* Action Buttons - Show on hover */}
+            {/* Action Buttons - Show on hover or when editing */}
             <div
               className={cn(
                 "flex items-center gap-0.5 transition-opacity",
-                hoveredTable === tableIndex ? "opacity-100" : "opacity-0",
+                hoveredTable === tableIndex || editingTable === tableIndex
+                  ? "opacity-100"
+                  : "opacity-0",
               )}
             >
-              {/* Edit Button */}
-              <button
-                onClick={(e) => {
-                  e.stopPropagation();
-                  toggleEditTable(tableIndex);
-                }}
-                className={cn(
-                  "p-1 rounded transition-colors",
-                  editingTable === tableIndex
-                    ? "bg-amber-500/20 text-amber-400"
-                    : "hover:bg-white/10 text-muted-foreground hover:text-white",
-                )}
-                title="Edit table"
-              >
-                <Pencil className="w-3 h-3" />
-              </button>
+              {editingTable === tableIndex ? (
+                /* Edit Mode: Only show Confirm and Cancel buttons */
+                <>
+                  {/* Confirm Edit Button */}
+                  <button
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      confirmEditTable();
+                    }}
+                    className="p-1 rounded bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-400 transition-colors"
+                    title="Save changes"
+                  >
+                    <Check className="w-3 h-3" />
+                  </button>
 
-              {/* Add Relation Button */}
-              <button
-                onClick={(e) => {
-                  e.stopPropagation();
-                  setAddingRelation(
-                    addingRelation === tableIndex ? null : tableIndex,
-                  );
-                }}
-                className={cn(
-                  "p-1 rounded transition-colors",
-                  addingRelation === tableIndex
-                    ? "bg-blue-500/20 text-blue-400"
-                    : "hover:bg-white/10 text-muted-foreground hover:text-blue-400",
-                )}
-                title="Add relationship"
-              >
-                <Link2 className="w-3 h-3" />
-              </button>
+                  {/* Cancel Edit Button */}
+                  <button
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      cancelEditTable();
+                    }}
+                    className="p-1 rounded bg-red-500/20 hover:bg-red-500/30 text-red-400 transition-colors"
+                    title="Cancel changes"
+                  >
+                    <X className="w-3 h-3" />
+                  </button>
+                </>
+              ) : (
+                /* Normal Mode: Show all action buttons */
+                <>
+                  {/* Edit Button */}
+                  <button
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      startEditTable(tableIndex);
+                    }}
+                    className="p-1 rounded hover:bg-white/10 text-muted-foreground hover:text-white transition-colors"
+                    title="Edit table"
+                  >
+                    <Pencil className="w-3 h-3" />
+                  </button>
 
-              {/* Delete Button */}
-              <button
-                onClick={(e) => {
-                  e.stopPropagation();
-                  deleteTable(tableIndex);
-                }}
-                className="p-1 rounded hover:bg-red-500/20 text-muted-foreground hover:text-red-400 transition-colors"
-                title="Delete table"
-              >
-                <Trash2 className="w-3 h-3" />
-              </button>
+                  {/* Add Relation Button */}
+                  <button
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setAddingRelation(
+                        addingRelation === tableIndex ? null : tableIndex,
+                      );
+                    }}
+                    className={cn(
+                      "p-1 rounded transition-colors",
+                      addingRelation === tableIndex
+                        ? "bg-blue-500/20 text-blue-400"
+                        : "hover:bg-white/10 text-muted-foreground hover:text-blue-400",
+                    )}
+                    title="Add relationship"
+                  >
+                    <Link2 className="w-3 h-3" />
+                  </button>
+
+                  {/* Delete Button */}
+                  <button
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      deleteTable(tableIndex);
+                    }}
+                    className="p-1 rounded hover:bg-red-500/20 text-muted-foreground hover:text-red-400 transition-colors"
+                    title="Delete table"
+                  >
+                    <Trash2 className="w-3 h-3" />
+                  </button>
+                </>
+              )}
             </div>
           </div>
 
@@ -678,11 +727,12 @@ export const SchemaTreeView: React.FC<SchemaTreeViewProps> = ({
                     </button>
                   </div>
 
-                  {/* Add Field Line - Shows on hover, within the same hover container */}
+                  {/* Add Field Line - Shows on hover, but NOT when in edit mode */}
                   <div
                     className={cn(
                       "h-6 flex items-center justify-center transition-all duration-200",
                       hoveredField === `${tableIndex}-${fieldIndex}` &&
+                        editingTable !== tableIndex &&
                         !(
                           addingField?.tableIndex === tableIndex &&
                           addingField?.afterFieldIndex === fieldIndex
