@@ -8,7 +8,9 @@ import {
   ChevronRight,
   Share2,
   Workflow,
+  Sparkles,
 } from "lucide-react";
+import { AIAssistant } from "./AIAssistant";
 import { useStore } from "@/store/useStore";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Input } from "@/components/ui/input";
@@ -23,7 +25,7 @@ interface SidebarProps {
   onToggle: () => void;
 }
 
-type SidebarTab = "explorer" | "share" | "docs";
+type SidebarTab = "explorer" | "share" | "docs" | "ai";
 
 export const Sidebar: React.FC<SidebarProps> = ({ isOpen, onToggle }) => {
   const { nodes, schema } = useStore();
@@ -39,7 +41,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen, onToggle }) => {
   };
 
   const filteredNodes = nodes.filter((node) =>
-    node.data.title.toLowerCase().includes(search.toLowerCase())
+    node.data.title.toLowerCase().includes(search.toLowerCase()),
   );
 
   const TabButton = ({ tab, icon: Icon }: { tab: SidebarTab; icon: any }) => (
@@ -52,13 +54,13 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen, onToggle }) => {
         "w-12 h-12 flex items-center justify-center transition-all relative group",
         activeTab === tab
           ? "bg-primary/10 text-primary"
-          : "text-muted-foreground/40 hover:text-white/60 hover:bg-white/5"
+          : "text-muted-foreground/40 hover:text-white/60 hover:bg-white/5",
       )}
     >
       <Icon
         className={cn(
           "w-5 h-5",
-          activeTab === tab && "drop-shadow-[0_0_8px_rgba(var(--primary),0.5)]"
+          activeTab === tab && "drop-shadow-[0_0_8px_rgba(var(--primary),0.5)]",
         )}
       />
       {activeTab === tab && (
@@ -76,7 +78,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen, onToggle }) => {
     <div
       className={cn(
         "h-screen border-l border-border bg-[#0A0A0B]/80 backdrop-blur-3xl flex transition-all duration-300 absolute top-0 right-0 z-[100]",
-        isOpen ? "w-[380px]" : "w-12"
+        isOpen ? "w-[380px]" : "w-12",
       )}
     >
       <Button
@@ -85,7 +87,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen, onToggle }) => {
         onClick={onToggle}
         className={cn(
           "absolute -left-4 top-6 h-8 w-8 rounded-full border border-border bg-background shadow-md z-[110] hover:bg-accent transition-transform duration-300",
-          !isOpen && "rotate-180"
+          !isOpen && "rotate-180",
         )}
       >
         <ChevronRight className="h-4 w-4" />
@@ -150,6 +152,8 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen, onToggle }) => {
               </ScrollArea>
             </>
           )}
+
+          {activeTab === "ai" && <AIAssistant />}
 
           {activeTab === "share" && (
             <div className="flex-1 flex flex-col items-center justify-center p-8 text-center space-y-6">
@@ -231,6 +235,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen, onToggle }) => {
         </div>
 
         <TabButton tab="explorer" icon={Layers} />
+        <TabButton tab="ai" icon={Sparkles} />
         <TabButton tab="share" icon={Share2} />
         <TabButton tab="docs" icon={Book} />
 

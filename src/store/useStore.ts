@@ -20,7 +20,7 @@ interface AppState {
 // Helper to recalculate edge points based on node positions with proper orthogonal routing
 const calculateEdgePoints = (
   fromNode: DiagramNode,
-  toNode: DiagramNode
+  toNode: DiagramNode,
 ): number[] => {
   // Calculate center points
   const fromCenterX = fromNode.x + fromNode.width / 2;
@@ -105,6 +105,7 @@ export const useStore = create<AppState>((set, get) => ({
     set({ isLoading: true, error: null });
     try {
       const schema = await fetchSchema();
+      console.log(schema);
       const { nodes, edges } = calculateLayout(schema);
       set({ schema, nodes, edges, isLoading: false });
     } catch (err: any) {
@@ -120,7 +121,7 @@ export const useStore = create<AppState>((set, get) => ({
 
     // Update the node position
     const updatedNodes = nodes.map((node) =>
-      node.id === nodeId ? { ...node, x, y } : node
+      node.id === nodeId ? { ...node, x, y } : node,
     );
 
     // Recalculate edges
